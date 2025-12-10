@@ -1,0 +1,17 @@
+services:
+  - type: web
+    name: filterx-telegram-bot
+    env: docker
+    dockerfilePath: ./Dockerfile
+    envVars:
+      - key: BOT_TOKEN
+        sync: false
+      - key: OWNER_MENTION
+        value: "@Basit_ur"
+      - key: WEBHOOK_URL
+        fromService:
+          type: web
+          name: filterx-telegram-bot
+          property: url
+    healthCheckPath: /
+    autoDeploy: true
